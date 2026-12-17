@@ -1,0 +1,8 @@
+{"label":"ORDER_ID","pattern":[{"TEXT":{"REGEX":"(?i)^ORD-\\d{6}$"}}]}
+{"label":"ERROR_CODE","pattern":[{"TEXT":{"REGEX":"(?i)^E-\\d{3}$"}}]}
+{"label":"EMAIL","pattern":[{"LIKE_EMAIL":true}]}
+{"label":"DEVICE","pattern":[{"LOWER":"smarthub"},{"LOWER":"x2"}]}
+{"label":"DEVICE","pattern":[{"LOWER":"aerobuds"}]}
+{"label":"DEVICE","pattern":[{"LOWER":"homecam"},{"LOWER":"pro"}]}
+{"label":"DEVICE","pattern":[{"LOWER":"fitband"},{"LOWER":"5"}]}
+{"label":"DEVICE","pattern":[{"LOWER":"powerdock"}]}

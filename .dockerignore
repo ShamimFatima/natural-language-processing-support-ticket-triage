@@ -1,0 +1,10 @@
+.venv
+.git
+__pycache__
+*.pyc
+*.log
+*.pid
+answers.txt
+data
+.pytest_cache
+.ipynb_checkpoints

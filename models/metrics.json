@@ -1,0 +1,59 @@
+{
+  "best_parameters": {
+    "clf__C": 0.5,
+    "clf__class_weight": null,
+    "tfidf__ngram_range": [
+      1,
+      1
+    ]
+  },
+  "cv_macro_f1": 0.9696110425892158,
+  "test_accuracy": 0.978891820580475,
+  "test_macro_f1": 0.9754298989075649,
+  "test_size": 379,
+  "unique_ticket_count": 1895,
+  "misclassified_count": 8,
+  "misclassified_examples": [
+    {
+      "text": "The apyment for order ORD-254532 failed but $266.49 was still taken from my bank account. Thank you, you are great.",
+      "actual": "technical",
+      "predicted": "billing"
+    },
+    {
+      "text": "Hi team, I cannot connect my PowerDock to the wifi network, it times out after a few seconds. Regards.",
+      "actual": "account",
+      "predicted": "technical"
+    },
+    {
+      "text": "Sync between the mobile app and my PowerDock stopped working on November 22. Please help as soon as possible.",
+      "actual": "billing",
+      "predicted": "technical"
+    },
+    {
+      "text": "URGENT: My credit card was billed $103.00 but my subscription plan should be cheaper. Why is the invoice wrong?",
+      "actual": "shipping",
+      "predicted": "billing"
+    },
+    {
+      "text": "Please delete my account and all personal data linked to farid84@example.com.",
+      "actual": "billing",
+      "predicted": "account"
+    },
+    {
+      "text": "Hi team, The courier says my PowerDock was delivered but I never received the parcel. I am really angry about this.",
+      "actual": "account",
+      "predicted": "shipping"
+    },
+    {
+      "text": "Hello, The courier says my HomeCam Pro was delivered but I never received the parcel. Worst serivce ever.",
+      "actual": "technical",
+      "predicted": "shipping"
+    },
+    {
+      "text": "good morning, i cannot log in because my account is locked after too many attempts. thanks in advance!",
+      "actual": "billing",
+      "predicted": "account"
+    }
+  ],
+  "macro_f1": 0.9754298989075649
+}

@@ -1,0 +1,49 @@
+
+[Task 2]
+Q1 The minority class is account (258 tickets). The majority class is technical (693 tickets). The majority-to-minority ratio is approximately 2.69:1.
+Q2 Hapax legomena occur only once. Many are misspellings introduced by realistic ticket noise. They increase vocabulary size with rare terms that may not generalize well.
+Q3 Exact duplicate texts can appear in both training and test sets. The model may effectively see test examples during training, inflating evaluation scores through data leakage.
+
+[Task 5]
+Q1 Why are rule-based labels near-perfect here, and why would that be less true on real tickets?
+The synthetic corpus uses a fixed set of device names and predictable formats for order IDs, error codes and emails. The EntityRuler patterns directly match these formats, producing perfect precision and recall on this gold dataset. Real tickets contain misspellings, unexpected formats, incomplete identifiers and unfamiliar device names, so fixed rules would miss more entities.
+
+Q2 Why must the entity_ruler be placed BEFORE the statistical ner component?
+The EntityRuler identifies known business entities first. Placing it before the statistical NER component allows the statistical component to respect existing rule-based spans rather than independently assigning conflicting labels or overlapping entities.
+
+Q3 MONEY is the only statistical label. Show one ticket where it fails and explain why.
+No MONEY failure was observed in this dataset: the baseline spaCy model achieved precision, recall and F1 of 1.000 across all 566 gold MONEY entities. Therefore, this corpus does not provide an honest failure example. Real tickets may use unfamiliar currency formats, informal amounts or ambiguous financial expressions that a general statistical model can misidentify.
+
+[Task 6]
+Q1 Why do embeddings retrieve the right tickets for paraphrased queries when TF-IDF does not?
+Sentence embeddings capture contextual and semantic relationships between words and sentences. TF-IDF relies more heavily on exact word overlap, so it struggles when a query uses different vocabulary from the ticket.
+
+Q2 Why is embedding classification not clearly better than TF-IDF on this corpus?
+The synthetic corpus uses repeated templates and category-specific keywords. TF-IDF can already identify these strong word patterns very effectively. Embeddings improve semantic retrieval, but do not necessarily improve classification on this dataset.
+
+Q3 Name two risks of using an SST-2 movie-review sentiment model for support tickets.
+SST-2 has only positive and negative classes, so neutral factual messages may be forced into one of them. It can also misunderstand sarcasm and double negation because it was trained on movie reviews rather than support-ticket language.
+
+[Task 4]
+Q1 Which metric (accuracy or macro-F1) is more appropriate here and why?
+
+Macro-F1 is more appropriate because the dataset is imbalanced. The account class has only 258 examples, while the technical class has 693. Accuracy can hide poor performance on a minority class. Macro-F1 gives equal importance to each class by averaging their individual F1 scores. The model achieved 0.9754 macro-F1 and 0.9789 accuracy.
+
+Q2 Did class_weight='balanced' help the minority class? Compare account recall with and without it.
+
+No. Account recall was 0.9556 without class weighting and remained 0.9556 with class_weight='balanced'. In this experiment, balancing the class weights did not improve minority-class recall.
+
+Q3 Classify each misclassified example as label noise or genuine ambiguity.
+
+The eight misclassified examples were reviewed:
+
+1. Actual technical, predicted billing: A payment failed but money was taken from the bank. Likely label noise; billing is the clearer category.
+2. Actual account, predicted technical: PowerDock cannot connect to Wi-Fi. Likely label noise; this is a technical connectivity problem.
+3. Actual billing, predicted technical: Synchronization between the mobile app and PowerDock stopped working. Likely label noise; this is a technical issue.
+4. Actual shipping, predicted billing: A credit card was charged incorrectly for a subscription. Likely label noise; this is a billing issue.
+5. Actual billing, predicted account: The customer requests account deletion and removal of personal data. Likely label noise; this is an account request.
+6. Actual account, predicted shipping: The courier marked the order delivered, but the customer never received it. Likely label noise; this is a shipping issue.
+7. Actual technical, predicted shipping: The courier marked the HomeCam Pro delivered, but the parcel was not received. Likely label noise; shipping is the clearer category.
+8. Actual billing, predicted account: The customer cannot log in because the account is locked. Likely label noise; this is an account-access issue.
+
+Most errors appear to be inconsistent synthetic annotations rather than failures to learn the category. Some cross-category wording can create genuine ambiguity, so the intended annotation policy should be explicit.
